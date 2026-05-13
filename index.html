@@ -340,7 +340,20 @@
     footer a { color: var(--vert-clair); text-decoration: none; }
     footer a:hover { text-decoration: underline; }
 
-    /* ─── ANIMATIONS ─── */
+    .solution-link {
+      display: block; margin: 0 2rem 1.75rem;
+      text-align: center;
+      background: var(--vert-bg); color: var(--vert-fonce);
+      border: 1.5px solid rgba(90,128,64,0.25);
+      padding: 0.6rem 1rem; border-radius: 10px;
+      text-decoration: none; font-size: 0.82rem; font-weight: 600;
+      letter-spacing: 0.04em; text-transform: uppercase;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .solution-link:hover {
+      background: var(--vert-fonce); color: #fff; transform: translateY(-1px);
+    }
+    .solution-link::after { content: ' →'; }
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(28px); }
       to   { opacity: 1; transform: translateY(0); }
@@ -463,6 +476,7 @@
         </ul>
       </div>
       <div class="solution-brands">Marques : Templari · Grant · Nibe</div>
+      <a class="solution-link" href="https://www.templari.fr" target="_blank" rel="noopener">Voir les produits</a>
     </div>
 
     <!-- Clim sans groupe -->
@@ -480,6 +494,7 @@
         </ul>
       </div>
       <div class="solution-brands">Marque : Zymbo Italia</div>
+      <a class="solution-link" href="https://www.zymbo.it" target="_blank" rel="noopener">Voir les produits</a>
     </div>
 
     <!-- Granulés -->
@@ -497,6 +512,7 @@
         </ul>
       </div>
       <div class="solution-brands">Marque : Grant</div>
+      <a class="solution-link" href="https://www.grantfr.fr" target="_blank" rel="noopener">Voir les produits</a>
     </div>
 
     <!-- Biomasse -->
@@ -514,6 +530,7 @@
         </ul>
       </div>
       <div class="solution-brands">Marque : Grant</div>
+      <a class="solution-link" href="https://www.grantfr.fr" target="_blank" rel="noopener">Voir les produits</a>
     </div>
 
     <!-- Solaire -->
@@ -531,6 +548,7 @@
         </ul>
       </div>
       <div class="solution-brands">Marque : Syrius</div>
+      <a class="solution-link" href="https://www.syrius-solar.com" target="_blank" rel="noopener">Voir les produits</a>
     </div>
 
   </div>
@@ -542,7 +560,7 @@
     <div class="apropos-texte reveal">
       <span class="section-tag">Notre histoire</span>
       <h2 class="section-title">Alexis Roche,<br>fondateur d'AR Solutions</h2>
-      <p>Passionné par les systèmes énergétiques depuis plus de 20 ans, Alexis Roche a fondé AR Solutions pour mettre son expertise terrain au service de professionnels et particuliers.</p>
+      <p>Fort de 15 ans d'expérience terrain et 6 ans en tant que responsable technique SAV dans les énergies renouvelables, Alexis Roche a fondé AR Solutions pour mettre son expertise au service des professionnels et particuliers.</p>
       <ul class="apropos-liste">
         <li>15 ans d'expérience comme dépanneur multimarques et multi-énergies</li>
         <li>6 ans en tant que responsable technique SAV dans les énergies renouvelables</li>
@@ -553,8 +571,8 @@
     </div>
     <div class="reveal">
       <div class="apropos-card">
-        <div class="big-num">21</div>
-        <div class="big-label">années d'expertise cumulée</div>
+        <div class="big-num">15</div>
+        <div class="big-label">ans d'expérience terrain</div>
         <div class="sep"></div>
         <div style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.7;">
           AR Solutions, c'est l'assurance de travailler avec un spécialiste qui connaît le terrain, les produits et leurs exigences d'installation. Pas de survente — uniquement ce qui fonctionne vraiment.
