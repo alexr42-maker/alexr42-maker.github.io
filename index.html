@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AR Solutions – Solutions Énergétiques Performantes & Innovantes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --vert-fonce: #3a5a2a;
+      --vert-moyen: #5a8040;
+      --vert-clair: #8ab56a;
+      --vert-pale: #d6e8c8;
+      --vert-bg: #f4f8f0;
+      --blanc: #ffffff;
+      --gris-texte: #3d3d3d;
+      --gris-leger: #f7f9f5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      color: var(--gris-texte);
+      background: var(--blanc);
+      overflow-x: hidden;
+    }
+
+    /* ─── NAVIGATION ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 4rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(90,128,64,0.12);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(58,90,42,0.10); }
+
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.75rem; text-decoration: none;
+    }
+    .nav-logo svg { display: none; }
+    .nav-logo img.logo-img { height: 44px; width: auto; }
+    .nav-logo-text {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.4rem; font-weight: 600; color: var(--vert-fonce);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--gris-texte);
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--vert-fonce); }
+
+    .nav-cta {
+      background: var(--vert-fonce); color: #fff !important;
+      padding: 0.55rem 1.4rem; border-radius: 50px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: var(--vert-moyen) !important; color: #fff !important; }
+
+    /* ─── HERO ─── */
+    #accueil {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 8rem 4rem 4rem;
+      background: linear-gradient(135deg, #f4f8f0 0%, #e8f0de 50%, #f0f7e8 100%);
+      position: relative; overflow: hidden;
+    }
+    #accueil::before {
+      content: '';
+      position: absolute; top: -20%; right: -10%;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(138,181,106,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #accueil::after {
+      content: '';
+      position: absolute; bottom: -15%; left: -5%;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(90,128,64,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 640px; position: relative; z-index: 1;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(90,128,64,0.12); color: var(--vert-fonce);
+      padding: 0.35rem 1rem; border-radius: 50px;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero-content h1 {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      font-weight: 700; line-height: 1.1;
+      color: var(--vert-fonce); margin-bottom: 1.25rem;
+    }
+    .hero-content h1 em {
+      font-style: italic; color: var(--vert-moyen);
+    }
+    .hero-content p {
+      font-size: 1.05rem; line-height: 1.7; color: #555;
+      margin-bottom: 2.5rem; max-width: 520px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--vert-fonce); color: #fff;
+      padding: 0.9rem 2rem; border-radius: 50px;
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--vert-moyen); transform: translateY(-2px); }
+    .btn-secondary {
+      border: 1.5px solid var(--vert-fonce); color: var(--vert-fonce);
+      padding: 0.9rem 2rem; border-radius: 50px;
+      text-decoration: none; font-weight: 500; font-size: 0.95rem;
+      transition: background 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--vert-pale); transform: translateY(-2px); }
+
+    .hero-stats {
+      position: absolute; right: 4rem; bottom: 4rem; z-index: 1;
+      display: flex; gap: 2rem;
+      animation: fadeUp 0.9s 0.3s ease both;
+    }
+    .stat {
+      text-align: center;
+      background: rgba(255,255,255,0.75); backdrop-filter: blur(8px);
+      border: 1px solid rgba(90,128,64,0.15);
+      padding: 1.25rem 1.75rem; border-radius: 16px;
+    }
+    .stat-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--vert-fonce);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.78rem; color: #777; margin-top: 0.3rem; }
+
+    /* ─── SECTIONS COMMUNES ─── */
+    section { padding: 5rem 4rem; }
+    .section-tag {
+      display: inline-block;
+      color: var(--vert-moyen); font-size: 0.78rem;
+      font-weight: 500; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700; color: var(--vert-fonce); margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 1rem; color: #666; line-height: 1.7;
+      max-width: 560px; margin-bottom: 3rem;
+    }
+
+    /* ─── ENJEUX ─── */
+    #enjeux { background: var(--blanc); }
+    .enjeux-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .enjeu-card {
+      background: var(--vert-bg);
+      border: 1px solid rgba(90,128,64,0.12);
+      border-radius: 20px; padding: 2rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .enjeu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(58,90,42,0.1); }
+    .enjeu-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .enjeu-card h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--vert-fonce); margin-bottom: 0.5rem;
+    }
+    .enjeu-card p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+    /* ─── SOLUTIONS ─── */
+    #solutions { background: var(--gris-leger); }
+    .solutions-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+    .solution-card {
+      background: var(--blanc);
+      border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(90,128,64,0.1);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .solution-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(58,90,42,0.13); }
+    .solution-header {
+      background: linear-gradient(135deg, var(--vert-fonce), var(--vert-moyen));
+      padding: 1.75rem 2rem; position: relative; overflow: hidden;
+    }
+    .solution-header::after {
+      content: '';
+      position: absolute; top: -30px; right: -30px;
+      width: 100px; height: 100px; border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+    .solution-header h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.5rem; font-weight: 700; color: #fff;
+      position: relative; z-index: 1;
+    }
+    .solution-header .sol-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+    .solution-body { padding: 1.75rem 2rem; }
+    .solution-body ul { list-style: none; }
+    .solution-body li {
+      padding: 0.4rem 0; font-size: 0.9rem; color: #555;
+      border-bottom: 1px solid var(--vert-bg);
+      display: flex; align-items: flex-start; gap: 0.5rem;
+    }
+    .solution-body li:last-child { border-bottom: none; }
+    .solution-body li::before {
+      content: '→'; color: var(--vert-moyen); font-size: 0.85rem; flex-shrink: 0; margin-top: 0.05rem;
+    }
+    .solution-brands {
+      padding: 0 2rem 1.5rem;
+      font-size: 0.75rem; color: #999; letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ─── A PROPOS ─── */
+    #apropos {
+      background: linear-gradient(135deg, var(--vert-fonce) 0%, #2d4a20 100%);
+      color: #fff;
+    }
+    #apropos .section-title { color: #fff; }
+    #apropos .section-tag { color: var(--vert-clair); }
+    .apropos-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .apropos-texte p {
+      font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.82); margin-bottom: 1rem;
+    }
+    .apropos-liste { list-style: none; margin-top: 1.5rem; }
+    .apropos-liste li {
+      display: flex; align-items: flex-start; gap: 0.75rem;
+      font-size: 0.95rem; color: rgba(255,255,255,0.85);
+      padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .apropos-liste li:last-child { border-bottom: none; }
+    .apropos-liste li::before {
+      content: '✓'; color: var(--vert-clair); font-weight: 700; flex-shrink: 0;
+    }
+    .apropos-card {
+      background: rgba(255,255,255,0.08); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 24px; padding: 2.5rem; text-align: center;
+    }
+    .apropos-card .big-num {
+      font-family: 'Raleway', sans-serif;
+      font-size: 5rem; font-weight: 700; color: var(--vert-clair);
+      line-height: 1;
+    }
+    .apropos-card .big-label {
+      font-size: 1rem; color: rgba(255,255,255,0.7); margin-top: 0.5rem; margin-bottom: 2rem;
+    }
+    .apropos-card .sep { width: 40px; height: 2px; background: var(--vert-clair); margin: 1.5rem auto; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--vert-bg); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    .contact-info h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.6rem; color: var(--vert-fonce); margin-bottom: 1.5rem;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.25rem; font-size: 1rem; color: #555;
+    }
+    .contact-item a { color: var(--vert-fonce); text-decoration: none; font-weight: 500; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--vert-fonce); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-form {
+      background: var(--blanc); border-radius: 24px; padding: 2.5rem;
+      border: 1px solid rgba(90,128,64,0.12);
+      box-shadow: 0 8px 32px rgba(58,90,42,0.06);
+    }
+    .contact-form h3 {
+      font-family: 'Raleway', sans-serif;
+      font-size: 1.4rem; color: var(--vert-fonce); margin-bottom: 1.5rem;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label {
+      display: block; font-size: 0.82rem; font-weight: 500;
+      color: #555; margin-bottom: 0.4rem; letter-spacing: 0.03em;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1.5px solid #e0e8d8; border-radius: 12px;
+      font-family: 'Raleway', sans-serif; font-size: 0.92rem;
+      color: var(--gris-texte); background: var(--vert-bg);
+      outline: none; transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--vert-moyen); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .btn-form {
+      width: 100%; background: var(--vert-fonce); color: #fff;
+      padding: 0.95rem; border-radius: 12px; border: none;
+      font-family: 'Raleway', sans-serif; font-size: 1rem; font-weight: 500;
+      cursor: pointer; transition: background 0.2s, transform 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn-form:hover { background: var(--vert-moyen); transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #1e2e16; color: rgba(255,255,255,0.65);
+      padding: 2rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.82rem; flex-wrap: wrap; gap: 1rem;
+    }
+    footer a { color: var(--vert-clair); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 3.5rem 1.5rem; }
+      #accueil { padding: 7rem 1.5rem 12rem; }
+      .hero-stats { right: 1.5rem; bottom: 2rem; gap: 1rem; }
+      .stat { padding: 1rem 1.25rem; }
+      .apropos-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      footer { flex-direction: column; text-align: center; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#accueil" class="nav-logo">
+    <img class="logo-img" src="https://raw.githubusercontent.com/alexr42-maker/signature-mail/main/logo-ar-solutions.png" alt="AR Solutions" />
+    <span class="nav-logo-text">AR Solutions</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#enjeux">Enjeux</a></li>
+    <li><a href="#solutions">Solutions</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="hero-content">
+    <span class="hero-badge">Expert en énergies renouvelables</span>
+    <h1>Solutions <em>énergétiques</em> performantes et innovantes</h1>
+    <p>Pompes à chaleur, climatisation, biomasse, solaire… AR Solutions vous accompagne dans la transition vers des systèmes de chauffage fiables, performants et durables.</p>
+    <div class="hero-btns">
+      <a href="#solutions" class="btn-primary">Découvrir nos solutions</a>
+      <a href="#contact" class="btn-secondary">Demander un devis</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">15+</div>
+      <div class="stat-label">ans d'expérience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">familles de solutions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">7★</div>
+      <div class="stat-label">Flamme verte</div>
+    </div>
+  </div>
+</section>
+
+<!-- ENJEUX -->
+<section id="enjeux">
+  <div class="reveal">
+    <span class="section-tag">Pourquoi agir</span>
+    <h2 class="section-title">Les enjeux énergétiques<br>des bâtiments</h2>
+    <p class="section-sub">Face à la hausse des coûts de l'énergie et aux enjeux climatiques, chaque bâtiment doit évoluer vers des solutions plus performantes.</p>
+  </div>
+  <div class="enjeux-grid reveal">
+    <div class="enjeu-card">
+      <div class="enjeu-icon">⚡</div>
+      <h3>Coût de l'énergie</h3>
+      <p>Réduire significativement vos dépenses d'exploitation grâce à des équipements à haute efficacité énergétique.</p>
+    </div>
+    <div class="enjeu-card">
+      <div class="enjeu-icon">🏗️</div>
+      <h3>Performance énergétique</h3>
+      <p>Améliorer l'efficacité globale de vos bâtiments et répondre aux exigences réglementaires croissantes.</p>
+    </div>
+    <div class="enjeu-card">
+      <div class="enjeu-icon">🔧</div>
+      <h3>Fiabilité des solutions</h3>
+      <p>Des technologies éprouvées, simples à mettre en œuvre et conçues pour durer dans le temps.</p>
+    </div>
+    <div class="enjeu-card">
+      <div class="enjeu-icon">🌍</div>
+      <h3>Décarbonation</h3>
+      <p>Remplacer progressivement les systèmes fossiles par des alternatives renouvelables et responsables.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTIONS -->
+<section id="solutions">
+  <div class="reveal">
+    <span class="section-tag">Nos produits</span>
+    <h2 class="section-title">Nos solutions énergétiques</h2>
+    <p class="section-sub">Une gamme complète de systèmes sélectionnés auprès des meilleures marques du marché pour répondre à tous vos besoins.</p>
+  </div>
+  <div class="solutions-grid reveal">
+
+    <!-- PAC -->
+    <div class="solution-card">
+      <div class="solution-header">
+        <div class="sol-icon">♨️</div>
+        <h3>Pompes à chaleur</h3>
+      </div>
+      <div class="solution-body">
+        <ul>
+          <li>Air/eau et Air/air – résidentiel & industriel</li>
+          <li>De 4 kW à 60 kW selon les modèles</li>
+          <li>PAC intérieure, air extrait, eau/eau</li>
+          <li>Solutions pour tous types de bâtiments</li>
+        </ul>
+      </div>
+      <div class="solution-brands">Marques : Templari · Grant · Nibe</div>
+    </div>
+
+    <!-- Clim sans groupe -->
+    <div class="solution-card">
+      <div class="solution-header">
+        <div class="sol-icon">❄️</div>
+        <h3>Climatisation sans groupe extérieur</h3>
+      </div>
+      <div class="solution-body">
+        <ul>
+          <li>Silencieuse et esthétique</li>
+          <li>Adaptée à la rénovation comme au neuf</li>
+          <li>Gamme hybride disponible</li>
+          <li>Aucune unité extérieure visible</li>
+        </ul>
+      </div>
+      <div class="solution-brands">Marque : Zymbo Italia</div>
+    </div>
+
+    <!-- Granulés -->
+    <div class="solution-card">
+      <div class="solution-header">
+        <div class="sol-icon">🌾</div>
+        <h3>Chaudières à granulés</h3>
+      </div>
+      <div class="solution-body">
+        <ul>
+          <li>Gamme eco, condensation et étanche</li>
+          <li>Équivalence Flamme verte 7 étoiles</li>
+          <li>De 5 à 33 kW – brûleur rotatif modulant</li>
+          <li>Trémie 200 kg – régulation à distance</li>
+        </ul>
+      </div>
+      <div class="solution-brands">Marque : Grant</div>
+    </div>
+
+    <!-- Biomasse -->
+    <div class="solution-card">
+      <div class="solution-header">
+        <div class="sol-icon">🪵</div>
+        <h3>Bois – Biomasse</h3>
+      </div>
+      <div class="solution-body">
+        <ul>
+          <li>18 kW à 33 kW – bûches 33 ou 50 cm</li>
+          <li>Flamme verte 7 étoiles – haute performance</li>
+          <li>Maintien de braise jusqu'à 24h</li>
+          <li>Modulation 50–100 % – régulation à distance</li>
+        </ul>
+      </div>
+      <div class="solution-brands">Marque : Grant</div>
+    </div>
+
+    <!-- Solaire -->
+    <div class="solution-card">
+      <div class="solution-header">
+        <div class="sol-icon">☀️</div>
+        <h3>Solaire & Photovoltaïque</h3>
+      </div>
+      <div class="solution-body">
+        <ul>
+          <li>Marque française – Syrius Solar Industry</li>
+          <li>Solaire thermique pour eau chaude sanitaire</li>
+          <li>Panneaux photovoltaïques et batteries</li>
+          <li>Autoconsommation et revente de surplus</li>
+        </ul>
+      </div>
+      <div class="solution-brands">Marque : Syrius</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="apropos-grid">
+    <div class="apropos-texte reveal">
+      <span class="section-tag">Notre histoire</span>
+      <h2 class="section-title">Alexis Roche,<br>fondateur d'AR Solutions</h2>
+      <p>Passionné par les systèmes énergétiques depuis plus de 20 ans, Alexis Roche a fondé AR Solutions pour mettre son expertise terrain au service de professionnels et particuliers.</p>
+      <ul class="apropos-liste">
+        <li>15 ans d'expérience comme dépanneur multimarques et multi-énergies</li>
+        <li>6 ans en tant que responsable technique SAV dans les énergies renouvelables</li>
+        <li>Expert des systèmes de chauffage et thermodynamiques</li>
+        <li>Accompagnement technique des installateurs</li>
+        <li>Sélection rigoureuse des équipements les plus fiables du marché</li>
+      </ul>
+    </div>
+    <div class="reveal">
+      <div class="apropos-card">
+        <div class="big-num">21</div>
+        <div class="big-label">années d'expertise cumulée</div>
+        <div class="sep"></div>
+        <div style="color:rgba(255,255,255,0.75); font-size:0.95rem; line-height:1.7;">
+          AR Solutions, c'est l'assurance de travailler avec un spécialiste qui connaît le terrain, les produits et leurs exigences d'installation. Pas de survente — uniquement ce qui fonctionne vraiment.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <span class="section-tag">Parlons-en</span>
+    <h2 class="section-title">Contactez-nous</h2>
+    <p class="section-sub">Un projet, une question sur nos produits, une demande de devis ? Alexis est disponible pour vous répondre rapidement.</p>
+  </div>
+  <div class="contact-grid reveal">
+    <div class="contact-info">
+      <h3>Coordonnées</h3>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div><a href="tel:0650159380">06 50 15 93 80</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div><a href="mailto:contact@ar-solutionspro.fr">contact@ar-solutionspro.fr</a></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>Région Loire / Rhône-Alpes</div>
+      </div>
+      <div style="margin-top:2rem; padding:1.5rem; background:rgba(90,128,64,0.08); border-radius:16px; border-left: 3px solid var(--vert-moyen);">
+        <p style="font-size:0.9rem; color:#555; line-height:1.7;">
+          <strong style="color:var(--vert-fonce);">Vous êtes installateur ?</strong><br>
+          AR Solutions propose un accompagnement technique dédié aux professionnels. N'hésitez pas à prendre contact pour discuter de vos projets.
+        </p>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Envoyer un message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Prénom</label>
+          <input type="text" placeholder="Jean" />
+        </div>
+        <div class="form-group">
+          <label>Nom</label>
+          <input type="text" placeholder="Dupont" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="jean.dupont@email.fr" />
+      </div>
+      <div class="form-group">
+        <label>Sujet</label>
+        <select>
+          <option value="">Sélectionner…</option>
+          <option>Demande de devis</option>
+          <option>Information produit</option>
+          <option>Accompagnement installateur</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Décrivez votre projet ou votre question…"></textarea>
+      </div>
+      <button class="btn-form" onclick="alert('Message envoyé ! Alexis vous répondra rapidement.')">Envoyer le message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>© 2025 AR Solutions – Alexis Roche · Tous droits réservés</div>
+  <div>
+    <a href="mailto:contact@ar-solutionspro.fr">contact@ar-solutionspro.fr</a> ·
+    <a href="tel:0650159380">06 50 15 93 80</a>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
